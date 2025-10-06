@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Verbo Parecer</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de color y fuente y función de JavaScript -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Color primario: Flamingo Pink (#FF79AC)
+                        'flamingo-pink': '#FF79AC',
+                        // Color secundario/texto: Eerie Black (#121118)
+                        'eerie-black': '#121118',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+
+        /**
+         * Alterna la visibilidad de la traducción y cambia el texto del botón.
+         * @param {string} id - El ID del elemento de traducción a mostrar/ocultar.
+         */
+        function toggleTranslation(id) {
+            const translationElement = document.getElementById(id);
+            const buttonElement = document.getElementById('btn-' + id);
+            
+            if (translationElement.classList.contains('hidden')) {
+                translationElement.classList.remove('hidden');
+                buttonElement.textContent = 'Ocultar traducción';
+            } else {
+                translationElement.classList.add('hidden');
+                buttonElement.textContent = 'Mostrar traducción';
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: white;
+            color: #121118;
+        }
+        /* Estilos generales para las tablas */
+        .table-custom th, .table-custom td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .table-custom th {
+            background-color: #f7a0c8; /* Rosa más claro */
+            color: #121118;
+            font-weight: 600;
+        }
+        .table-custom tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+    <!-- Header (Botón de "Volver" eliminado y título centrado) -->
+    <header class="w-full bg-flamingo-pink text-white py-4 shadow-lg">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-xl font-extrabold tracking-wide">Clase de Español</h1>
+        </div>
+    </header>
+
+    <!-- Contenido de la Lección -->
+    <main class="w-full max-w-4xl px-4 py-8 md:py-12">
+        <section class="mb-10">
+            <!-- Título modificado: Dos líneas con diferente tamaño -->
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-eerie-black leading-tight">
+                El Verbo Parecer
+            </h2>
+            <p class="text-xl sm:text-2xl text-gray-600 mb-3">
+                (to seem/to look like)
+            </p>
+            <!-- Fin del Título modificado -->
+
+            <p class="text-lg text-gray-700 leading-relaxed">
+                El verbo <strong class="font-bold">parecer</strong> es fundamental en español, pero sus diferentes usos, especialmente con pronombres, pueden ser confusos para los hablantes de inglés.
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed mt-2">
+                Significa principalmente <strong class="font-bold">"to seem"</strong> (parecer, en cuanto a impresión u opinión) o <strong class="font-bold">"to look like"</strong> (parecerse, en cuanto a similitud física o de carácter).
+            </p>
+        </section>
+
+        <!-- Sección 1: Parecer (To Seem) -->
+        <section class="mb-10 p-6 rounded-lg border border-gray-100 shadow-md">
+            <h3 class="text-2xl font-bold text-flamingo-pink mb-4">
+                1. Parecer (To Seem) - Opinión e Impresión
+            </h3>
+            <p class="mb-4 text-gray-700">
+                Este es el uso más básico de <strong class="font-bold">parecer</strong>, similar a "to seem" o "to appear" en inglés, y a menudo va acompañado de un adjetivo o un adverbio.
+            </p>
+            
+            <div class="overflow-x-auto">
+                <table class="table-auto w-full rounded-lg overflow-hidden table-custom">
+                    <thead>
+                        <tr>
+                            <th class="w-1/3">Estructura</th>
+                            <th class="w-1/3">Ejemplo en Español</th>
+                            <th class="w-1/3">Ejemplo en Inglés</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong class="font-bold">Sujeto + parecer + Adjetivo/Adverbio</strong></td>
+                            <td>La casa <strong class="font-bold">parece</strong> grande.</td>
+                            <td>The house <strong class="font-bold">seems</strong> big.</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>Él <strong class="font-bold">parece</strong> contento.</td>
+                            <td>He <strong class="font-bold">seems</strong> happy.</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>Todo <strong class="font-bold">parece</strong> bien.</td>
+                            <td>Everything <strong class="font-bold">seems</strong> fine.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <hr class="border-t border-gray-300 my-8">
+
+        <!-- Sección 2: Le/Me/Te Parecer (To seem to X) -->
+        <section class="mb-10 p-6 rounded-lg border border-gray-100 shadow-md bg-pink-50">
+            <h3 class="text-2xl font-bold text-flamingo-pink mb-4">
+                2. Le/Me/Te Parecer (To seem to X) - Expresar Opinión 🤔
+            </h3>
+            <p class="mb-4 text-gray-700">
+                Cuando usamos pronombres de <strong class="font-bold">objeto indirecto</strong> (<strong class="font-bold">me, te, le, nos, os, les</strong>) antes de <strong class="font-bold">parecer</strong>, estamos expresando <strong class="font-bold">a quién</strong> le parece algo, es decir, estamos dando una <strong class="font-bold">opinión personal</strong>. Es una estructura similar al verbo gustar.
+            </p>
+            <ul class="list-disc list-inside mb-4 ml-4 text-gray-700">
+                <li><strong class="font-bold">Traducción literal (ayuda a entender la estructura):</strong> "It seems to me," "It seems to you," etc.</li>
+                <li><strong class="font-bold">Traducción natural:</strong> "I think," "You think," "In my opinion."</li>
+            </ul>
+
+            <h4 class="text-xl font-semibold mt-6 mb-3 text-eerie-black">Estructura con Pronombres</h4>
+            <div class="overflow-x-auto mb-6">
+                <table class="table-auto w-full rounded-lg overflow-hidden table-custom">
+                    <thead>
+                        <tr>
+                            <th class="w-1/4">Pronombre</th>
+                            <th class="w-1/4">Español</th>
+                            <th class="w-1/4">Inglés (Literal)</th>
+                            <th class="w-1/4">Inglés (Natural)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong class="font-bold">Me</strong></td>
+                            <td><strong class="font-bold">Me parece</strong> interesante el libro.</td>
+                            <td>The book seems interesting to me.</td>
+                            <td><strong class="font-bold">I think</strong> the book is interesting.</td>
+                        </tr>
+                        <tr>
+                            <td><strong class="font-bold">Te</strong></td>
+                            <td>¿Qué <strong class="font-bold">te parece</strong> esta idea?</td>
+                            <td>What does this idea seem to you?</td>
+                            <td><strong class="font-bold">What do you think</strong> of this idea?</td>
+                        </tr>
+                        <tr>
+                            <td><strong class="font-bold">Le</strong></td>
+                            <td><strong class="font-bold">Le parece</strong> una mala decisión.</td>
+                            <td>It seems like a bad decision to him/her.</td>
+                            <td><strong class="font-bold">He/She thinks</strong> it's a bad decision.</td>
+                        </tr>
+                        <tr>
+                            <td><strong class="font-bold">Nos</strong></td>
+                            <td><strong class="font-bold">Nos parece</strong> que es tarde.</td>
+                            <td>It seems late to us.</td>
+                            <td><strong class="font-bold">We think</strong> it's late.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 class="text-xl font-semibold mt-6 mb-3 text-eerie-black">Ejemplos con la estructura Le/Me/Te Parece</h4>
+            <div class="overflow-x-auto">
+                <table class="table-auto w-full rounded-lg overflow-hidden table-custom">
+                    <thead>
+                        <tr>
+                            <th class="w-1/2">Ejemplo en Español</th>
+                            <th class="w-1/2">Ejemplo en Inglés</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong class="font-bold">Me parece</strong> que lloverá mañana.</td>
+                            <td><strong class="font-bold">I think</strong> (or <strong class="font-bold">It seems to me that</strong>) it will rain tomorrow.</td>
+                        </tr>
+                        <tr>
+                            <td>¿Qué <strong class="font-bold">les parece</strong> mi nuevo carro?</td>
+                            <td><strong class="font-bold">What do they think</strong> of my new car?</td>
+                        </tr>
+                        <tr>
+                            <td><strong class="font-bold">Le pareció</strong> que la película era larga.</td>
+                            <td><strong class="font-bold">He/She thought</strong> the movie was long.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <hr class="border-t border-gray-300 my-8">
+
+        <!-- Sección 3: Parecerse a (To look like/To resemble) -->
+        <section class="mb-10 p-6 rounded-lg border border-gray-100 shadow-md">
+            <h3 class="text-2xl font-bold text-flamingo-pink mb-4">
+                3. Parecerse a (To look like/To resemble) - Similitud 🧑‍🤝‍🧑
+            </h3>
+            <p class="mb-4 text-gray-700">
+                Cuando usamos el verbo de forma <strong class="font-bold">reflexiva</strong> (<strong class="font-bold">parecerse</strong>), el significado cambia a <strong class="font-bold">"to look like"</strong> o <strong class="font-bold">"to resemble"</strong> (tener una apariencia similar). Siempre requiere la preposición <strong class="font-bold">"a"</strong> para indicar con quién o qué es la similitud.
+            </p>
+
+            <div class="overflow-x-auto mb-6">
+                <table class="table-auto w-full rounded-lg overflow-hidden table-custom">
+                    <thead>
+                        <tr>
+                            <th class="w-1/3">Estructura</th>
+                            <th class="w-1/3">Ejemplo en Español</th>
+                            <th class="w-1/3">Ejemplo en Inglés</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong class="font-bold">Sujeto + parecerse + a + Persona/Cosa</strong></td>
+                            <td>Ella <strong class="font-bold">se parece a</strong> su madre.</td>
+                            <td>She <strong class="font-bold">looks like</strong> her mother.</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>Este color <strong class="font-bold">se parece al</strong> azul.</td>
+                            <td>This color <strong class="font-bold">resembles</strong> blue.</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td><strong class="font-bold">Nos parecemos</strong> mucho en personalidad.</td>
+                            <td><strong class="font-bold">We look a lot alike</strong> (in terms of personality).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="text-sm font-semibold mt-4 mb-2 text-eerie-black">Importante:</p>
+            <ul class="list-disc list-inside ml-4 text-gray-700">
+                <li><strong class="font-bold">"Se parece"</strong> es la conjugación para "él/ella/usted".</li>
+                <li><strong class="font-bold">"Se parecen"</strong> es para "ellos/ellas/ustedes".</li>
+            </ul>
+
+            <h4 class="text-xl font-semibold mt-6 mb-3 text-eerie-black">Ejemplos con la estructura Parecerse a</h4>
+            <div class="overflow-x-auto">
+                <table class="table-auto w-full rounded-lg overflow-hidden table-custom">
+                    <thead>
+                        <tr>
+                            <th class="w-1/2">Ejemplo en Español</th>
+                            <th class="w-1/2">Ejemplo en Inglés</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>El perro <strong class="font-bold">se parece a</strong> un lobo.</td>
+                            <td>The dog <strong class="font-bold">looks like</strong> a wolf.</td>
+                        </tr>
+                        <tr>
+                            <td>¿<strong class="font-bold">Te pareces a</strong> tu padre o a tu madre?</td>
+                            <td><strong class="font-bold">Do you look like</strong> your father or your mother?</td>
+                        </tr>
+                        <tr>
+                            <td>Mis hermanos <strong class="font-bold">no se parecen</strong> nada.</td>
+                            <td>My brothers <strong class="font-bold">don't look alike</strong> at all.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <hr class="border-t border-gray-300 my-8">
+
+        <!-- Sección Resumen -->
+        <section class="mb-10 p-6 rounded-lg bg-flamingo-pink text-white shadow-xl">
+            <h3 class="text-2xl font-bold mb-4">
+                💡 Resumen Rápido
+            </h3>
+            <ul class="list-disc list-inside text-lg space-y-2">
+                <li><strong class="font-bold">PARECER:</strong> Para hablar de <strong class="font-bold">impresiones</strong> (It seems big).</li>
+                <li><strong class="font-bold">ME PARECE:</strong> Para dar tu <strong class="font-bold">opinión</strong> (I think/It seems to me).</li>
+                <li><strong class="font-bold">PARECERSE A:</strong> Para hablar de <strong class="font-bold">similitudes</strong> físicas o de carácter (To look like/To resemble).</li>
+            </ul>
+        </section>
+
+        <!-- Sección Práctica (MODIFICADA) -->
+        <section class="p-6 rounded-lg border border-gray-300">
+            <h3 class="text-2xl font-bold text-eerie-black mb-4">
+                ✍️ Práctica
+            </h3>
+            <p class="mb-4 text-gray-700">Intenta traducir estas frases.</p>
+            
+            <div class="space-y-4 text-lg">
+                
+                <!-- Práctica 1 -->
+                <div class="p-4 bg-gray-50 rounded-lg">
+                    <p class="font-semibold text-eerie-black flex justify-between items-center mb-2">
+                        <span>1. <strong class="font-bold">That seems like a good idea.</strong></span>
+                        <button onclick="toggleTranslation('t-1')" id="btn-t-1" class="text-xs bg-eerie-black text-white px-3 py-1 rounded-full hover:bg-gray-700 transition duration-150 shadow-sm">
+                            Mostrar traducción
+                        </button>
+                    </p>
+                    <p class="text-sm italic mt-1 text-gray-600 hidden" id="t-1">
+                        Esa <strong class="font-bold">parece</strong> una buena idea.
+                    </p>
+                </div>
+
+                <!-- Práctica 2 -->
+                <div class="p-4 bg-gray-50 rounded-lg">
+                    <p class="font-semibold text-eerie-black flex justify-between items-center mb-2">
+                        <span>2. <strong class="font-bold">She looks like her grandfather.</strong></span>
+                        <button onclick="toggleTranslation('t-2')" id="btn-t-2" class="text-xs bg-eerie-black text-white px-3 py-1 rounded-full hover:bg-gray-700 transition duration-150 shadow-sm">
+                            Mostrar traducción
+                        </button>
+                    </p>
+                    <p class="text-sm italic mt-1 text-gray-600 hidden" id="t-2">
+                        Ella <strong class="font-bold">se parece a</strong> su abuelo.
+                    </p>
+                </div>
+
+                <!-- Práctica 3 -->
+                <div class="p-4 bg-gray-50 rounded-lg">
+                    <p class="font-semibold text-eerie-black flex justify-between items-center mb-2">
+                        <span>3. <strong class="font-bold">We think the test was difficult.</strong></span>
+                        <button onclick="toggleTranslation('t-3')" id="btn-t-3" class="text-xs bg-eerie-black text-white px-3 py-1 rounded-full hover:bg-gray-700 transition duration-150 shadow-sm">
+                            Mostrar traducción
+                        </button>
+                    </p>
+                    <p class="text-sm italic mt-1 text-gray-600 hidden" id="t-3">
+                        <strong class="font-bold">Nos parece</strong> que el examen fue difícil.
+                    </p>
+                </div>
+
+                <!-- Práctica 4 -->
+                <div class="p-4 bg-gray-50 rounded-lg">
+                    <p class="font-semibold text-eerie-black flex justify-between items-center mb-2">
+                        <span>4. <strong class="font-bold">The new movie seems boring.</strong></span>
+                        <button onclick="toggleTranslation('t-4')" id="btn-t-4" class="text-xs bg-eerie-black text-white px-3 py-1 rounded-full hover:bg-gray-700 transition duration-150 shadow-sm">
+                            Mostrar traducción
+                        </button>
+                    </p>
+                    <p class="text-sm italic mt-1 text-gray-600 hidden" id="t-4">
+                        La nueva película <strong class="font-bold">parece</strong> aburrida.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer completo -->
+    <footer class="w-full bg-white border-t border-gray-200 py-6 px-4 text-center">
+        <p class="text-sm text-eerie-black mb-4">
+            © 2025 Spanish Lessons with María C. All rights reserved.
+        </p>
+        
+        <!-- Botón de Redirección a Preply -->
+        <a href="https://preply.com/en/tutor/5105409?utm_source=friend&utm_medium=ref&utm_campaign=stu_plg_plg_all_0_mul_xx_multiplesub_share-tutor-tutoring_1&utm_content=OTQ2NTAwNQ==" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="inline-block bg-eerie-black text-white font-medium py-3 px-6 rounded-full text-sm hover:bg-gray-800 transition duration-300 shadow-md">
+            Find your Spanish class here.
+        </a>
+    </footer>
+
+</body>
+</html>
